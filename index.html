@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d20">
+<title>Clause Master Class | জ্ঞানের বিকাশ</title>
+<style>
+:root{--bg:#080c1b;--panel:#111a32;--panel2:#172442;--text:#edf4ff;--muted:#aab8d4;--cyan:#51e5ff;--violet:#a78bfa;--pink:#ff71c6;--green:#43e6a1;--red:#ff7185;--gold:#ffd166}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#20235b 0,transparent 35%),radial-gradient(ellipse at 95% 20%,#123b53 0,transparent 30%),var(--bg);color:var(--text);font-family:system-ui,"Noto Sans Bengali","Nirmala UI",sans-serif;line-height:1.75}
+.wrap{max-width:1100px;margin:auto;padding:18px}.hero{position:relative;overflow:hidden;text-align:center;padding:38px 22px 30px;border:1px solid #5066a2;border-radius:26px;background:linear-gradient(135deg,rgba(26,42,86,.96),rgba(38,19,70,.94));box-shadow:0 0 25px #4c67ff55,inset 0 0 25px #6c63ff22}
+.brand{font-weight:900;letter-spacing:2px;color:var(--gold);font-size:clamp(20px,4vw,30px);text-shadow:0 0 15px #ffc85788}.tag{color:#c8d8ff;font-size:13px;letter-spacing:1.5px}.hero h1{font-size:clamp(30px,6vw,54px);line-height:1.2;margin:16px 0 10px;background:linear-gradient(90deg,var(--cyan),#fff,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 25px #5bdcff33}.hero p{color:#d5def8;margin:0 auto;max-width:760px}.pillrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:20px}.pill{border:1px solid #7c8dcb;border-radius:999px;padding:5px 12px;color:#e4eaff;font-size:12px;background:#ffffff0b}
+nav{position:sticky;top:0;z-index:10;margin:15px 0;padding:10px;background:#080c1beF;backdrop-filter:blur(12px);border:1px solid #29395d;border-radius:15px;display:flex;gap:8px;overflow-x:auto}nav a{white-space:nowrap;text-decoration:none;color:#dce8ff;padding:7px 12px;border-radius:9px;font-size:13px;background:#172442}nav a:hover{background:#334c82}
+section{margin:22px 0;padding:23px;border:1px solid #2d416b;border-radius:20px;background:linear-gradient(145deg,rgba(19,29,55,.97),rgba(13,20,40,.97));box-shadow:0 8px 30px #0004}h2{margin:0 0 15px;font-size:clamp(22px,4vw,30px);color:var(--cyan)}h3{color:#d8c5ff;margin:20px 0 8px;font-size:20px}h4{color:#9feaff;margin:15px 0 5px}.lead{color:#d8e4ff}.definition{border-left:4px solid var(--cyan);background:#1a2a49;padding:13px 16px;border-radius:0 12px 12px 0;margin:12px 0}.example{background:#0b142a;border:1px solid #2c416c;border-radius:12px;padding:12px 15px;margin:10px 0}.en{color:#fff;font-weight:650}.bn{color:#b9c8e6;font-size:14px}.tagN{color:var(--green);font-weight:800}.tagA{color:#70baff;font-weight:800}.tagV{color:#d6a7ff;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.card{padding:15px;border:1px solid #354a76;border-radius:14px;background:linear-gradient(140deg,#1a2b4d,#111a31)}.card h3{margin-top:0}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:560px;margin:12px 0}th,td{border:1px solid #34476d;padding:10px;text-align:left;vertical-align:top}th{background:#26395f;color:#9feaff}td{background:#111c35}.note{padding:13px;border:1px solid #8066bc;background:#271e45;border-radius:12px;color:#e5d9ff;margin:12px 0}.warn{border-color:#a17a38;background:#332a17;color:#ffedbd}.tree{display:grid;gap:10px}.treebox{padding:13px;text-align:center;border-radius:12px;border:1px solid #526a9d;background:#1a2b4b}.subtree{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+button{font:inherit;cursor:pointer;border:0;border-radius:11px;padding:11px 17px;font-weight:800;color:#081020;background:linear-gradient(90deg,var(--cyan),#a8f4ff);box-shadow:0 0 17px #51e5ff33}button.secondary{color:#eaf0ff;background:#27385e;border:1px solid #6277a8;box-shadow:none}button:disabled{opacity:.45;cursor:not-allowed}.quizhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}.progress{height:8px;background:#263451;border-radius:99px;overflow:hidden;margin:12px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet));transition:width .25s}.qcard{background:#0d1730;border:1px solid #334a78;border-radius:15px;padding:17px;margin:15px 0}.qnum{color:var(--gold);font-weight:900}.options{display:grid;gap:9px;margin-top:13px}.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;color:#eaf2ff;background:#172644;border:1px solid #3b527f;box-shadow:none;font-weight:500}.opt:hover:not(:disabled){border-color:var(--cyan);background:#20375e}.opt.correct{border:2px solid var(--green);background:#103c35;color:#d9fff0}.opt.wrong{border:2px solid var(--red);background:#451f32;color:#ffe5eb}.opt .letter{font-weight:900;color:var(--gold);min-width:24px}.feedback{margin-top:12px;padding:12px;border-radius:10px;background:#172442;border-left:4px solid var(--cyan);font-size:14px}.feedback.good{border-color:var(--green)}.feedback.bad{border-color:var(--red)}.controls{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:16px}.result{display:none;text-align:center;padding:22px;border:1px solid #5b74a8;border-radius:18px;background:linear-gradient(145deg,#1b3154,#241c48);margin-top:18px}.score{font-size:48px;font-weight:950;color:var(--green);text-shadow:0 0 20px #43e6a155}.review{display:none;text-align:left;margin-top:18px}.small{font-size:13px;color:var(--muted)}footer{text-align:center;color:#91a2c4;padding:25px 10px;font-size:13px}
+@media(max-width:600px){.wrap{padding:10px}.hero{padding:28px 15px}section{padding:16px}.controls button{flex:1}.qcard{padding:13px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="brand">জ্ঞানের বিকাশ</div>
+  <div class="tag">EDUCATION WITHOUT APPLICATION IS JUST FOR ENTERTAINMENT</div>
+  <h1>CLAUSE<br>MASTER CLASS</h1>
+  <p>ইংরেজি Grammar-এর Clause অধ্যায়: সংজ্ঞা, শ্রেণিবিভাগ, শাখা-প্রশাখা, উদাহরণ, তুলনামূলক আলোচনা এবং CTET/TET মানের ৩০টি অনুশীলনী প্রশ্ন।</p>
+  <div class="pillrow"><span class="pill">Complete Theory</span><span class="pill">বাংলা + English</span><span class="pill">30 MCQ</span><span class="pill">Instant Feedback</span></div>
+</header>
+<nav><a href="#basics">মূল ধারণা</a><a href="#types">প্রকারভেদ</a><a href="#noun">Noun Clause</a><a href="#adjective">Adjective Clause</a><a href="#adverb">Adverb Clause</a><a href="#other">অন্যান্য Clause</a><a href="#compare">তুলনা</a><a href="#quiz">৩০টি MCQ</a></nav>
+
+<section id="basics">
+<h2>১. Clause কী?</h2>
+<div class="definition"><b>Definition:</b> A clause is a group of words that contains a subject and a finite verb.</div>
+<p>যে শব্দগুচ্ছে একটি Subject এবং একটি Finite Verb থাকে এবং যা বাক্যের অংশ হিসেবে ব্যবহৃত হয়, তাকে Clause বলে। Clause সম্পূর্ণ অর্থ প্রকাশ করতেও পারে, আবার অন্য Clause-এর উপর নির্ভরশীলও হতে পারে।</p>
+<div class="example"><div class="en">I know that he is honest.</div><div class="bn">এখানে “I know” এবং “that he is honest”—দুটি Clause রয়েছে।</div></div>
+<h3>Phrase ও Clause-এর পার্থক্য</h3>
+<div class="tablewrap"><table><tr><th>Phrase</th><th>Clause</th></tr><tr><td>সাধারণত Subject ও Finite Verb-এর সমন্বয় থাকে না।</td><td>Subject ও Finite Verb থাকে।</td></tr><tr><td>শব্দগুচ্ছ; বাক্যে বিভিন্ন কাজ করে।</td><td>Subject-Verb ভিত্তিক গঠন।</td></tr><tr><td><b>in the morning</b></td><td><b>when the morning came</b></td></tr><tr><td><b>a beautiful girl</b></td><td><b>who is very beautiful</b></td></tr></table></div>
+<div class="note"><b>মনে রাখবে:</b> Subject + Finite Verb হলো Clause শনাক্ত করার প্রাথমিক সূত্র। Non-finite clause-এর ক্ষেত্রে গঠন আলাদা হতে পারে; সেটি পরে আলোচনা করা হয়েছে।</div>
+<h3>Finite Verb কী?</h3>
+<p>যে Verb বাক্যে Tense প্রকাশ করে এবং প্রয়োজনে Subject-এর Person ও Number অনুযায়ী রূপ পরিবর্তন করে, তাকে Finite Verb বলে। যেমন: <b>He works</b>, <b>They work</b>, <b>She went</b>।</p>
+</section>
+
+<section id="types">
+<h2>২. Clause-এর প্রধান শ্রেণিবিভাগ</h2>
+<p>Clause-কে একাধিক ভিত্তিতে ভাগ করা হয়। সবচেয়ে গুরুত্বপূর্ণ দুটি ভিত্তি হলো—স্বাধীনতা/নির্ভরশীলতা এবং বাক্যে কার্যগত ভূমিকা।</p>
+<div class="tree">
+ <div class="treebox"><b>CLAUSE</b></div>
+ <div class="subtree">
+  <div class="treebox"><b style="color:#65eaff">Independent Clause</b><br><span class="small">Main / Principal Clause</span><p>নিজে সম্পূর্ণ অর্থ প্রকাশ করতে পারে।</p><span class="en">She reads English.</span></div>
+  <div class="treebox"><b style="color:#ffd166">Dependent Clause</b><br><span class="small">Subordinate Clause</span><p>অর্থ সম্পূর্ণ করতে অন্য Clause-এর উপর নির্ভর করে।</p><span class="en">because she likes it</span></div>
+ </div>
+ <div class="treebox">Dependent Clause-এর প্রধান কার্যগত প্রকার</div>
+ <div class="subtree"><div class="treebox"><b style="color:#43e6a1">Noun Clause</b><br>Noun-এর কাজ করে</div><div class="treebox"><b style="color:#70baff">Adjective Clause</b><br>Noun/Pronoun-কে বর্ণনা করে</div><div class="treebox"><b style="color:#d6a7ff">Adverb Clause</b><br>সময়, কারণ, শর্ত ইত্যাদি বোঝায়</div></div>
+</div>
+<h3>Independent Clause</h3><p>যে Clause অন্য কোনো Clause-এর সাহায্য ছাড়াই সম্পূর্ণ বক্তব্য প্রকাশ করতে পারে, তাকে Independent বা Main Clause বলে।</p>
+<div class="example"><b>He is a good boy.</b><br><b>She reads English.</b><br><b>The sun rises in the east.</b></div>
+<h3>Dependent Clause</h3><p>যে Clause অর্থ সম্পূর্ণ করার জন্য অন্য Clause-এর উপর নির্ভরশীল, তাকে Dependent বা Subordinate Clause বলে।</p>
+<div class="example"><b>When I reached home, my mother was cooking.</b><br><span class="tagN">When I reached home</span> = Dependent Clause<br><span class="tagA">my mother was cooking</span> = Independent Clause</div>
+</section>
+
+<section id="noun">
+<h2>৩. Noun Clause (বিশেষ্য উপবাক্য)</h2>
+<div class="definition"><b>Definition:</b> A Noun Clause is a subordinate clause that does the work of a noun in a sentence.</div>
+<p>যে Dependent Clause বাক্যে Noun-এর মতো কাজ করে, তাকে Noun Clause বলে। এটি Subject, Object, Complement বা Preposition-এর Object হিসেবে ব্যবহৃত হতে পারে।</p>
+<div class="example"><b>I know that he is honest.</b><br>আমি কী জানি? — <b>that he is honest</b>। এটি “know” ক্রিয়ার Object; তাই Noun Clause।</div>
+<h3>Noun Clause-এর প্রধান Function</h3>
+<div class="grid">
+ <div class="card"><h3>১. Subject</h3><b>What he said is true.</b><p class="bn">“What he said” বাক্যের Subject। কী সত্য? — সে যা বলেছে।</p></div>
+ <div class="card"><h3>২. Object of Verb</h3><b>I believe that he is innocent.</b><p class="bn">কী বিশ্বাস করি? — সে নির্দোষ। Clause-টি Believe-এর Object।</p></div>
+ <div class="card"><h3>৩. Object of Preposition</h3><b>I am interested in what you are doing.</b><p class="bn">“what you are doing” হলো Preposition “in”-এর Object।</p></div>
+ <div class="card"><h3>৪. Subject Complement</h3><b>The truth is that he is honest.</b><p class="bn">“that he is honest” Subject “The truth”-এর Complement।</p></div>
+ <div class="card"><h3>৫. Apposition</h3><b>The fact that he is honest is known to all.</b><p class="bn">“that he is honest” Noun “fact”-এর বিষয়বস্তু ব্যাখ্যা করছে।</p></div>
+</div>
+<h3>Noun Clause-এর সূচনাকারী শব্দ</h3>
+<div class="tablewrap"><table><tr><th>শব্দ</th><th>উদাহরণ</th></tr><tr><td>that</td><td>I know that he is honest.</td></tr><tr><td>whether / if</td><td>I do not know whether he will come.</td></tr><tr><td>what</td><td>I know what he wants.</td></tr><tr><td>who / whom / whose</td><td>I know who came. / I know whom you met.</td></tr><tr><td>which</td><td>I know which book you want.</td></tr><tr><td>when / where / why / how</td><td>I know when he arrived, where he lives, why he left and how he did it.</td></tr></table></div>
+<div class="note warn"><b>সতর্কতা:</b> That, What, When, Where, If ইত্যাদি শব্দ দেখেই Clause-এর ধরন নির্ধারণ করা যাবে না। বাক্যে Clause-টি কী কাজ করছে, সেটিই আসল।</div>
+</section>
+
+<section id="adjective">
+<h2>৪. Adjective Clause (বিশেষণ উপবাক্য)</h2>
+<div class="definition"><b>Definition:</b> An Adjective Clause is a subordinate clause that modifies a noun or pronoun.</div>
+<p>যে Dependent Clause কোনো Noun বা Pronoun-কে বর্ণনা করে, চিহ্নিত করে বা তার সম্পর্কে অতিরিক্ত তথ্য দেয়, তাকে Adjective Clause বলে। একে Relative Clause-ও বলা হয়।</p>
+<div class="example"><b>The boy who is standing there is my brother.</b><br>কোন ছেলে? — যে সেখানে দাঁড়িয়ে আছে। “who is standing there” অংশটি “the boy”-কে বর্ণনা করছে; তাই Adjective Clause।</div>
+<h3>Adjective Clause-এর প্রধান দুই প্রকার</h3>
+<div class="grid">
+ <div class="card"><h3>১. Defining / Restrictive</h3><p>যে Clause Noun-টিকে নির্দিষ্টভাবে চিহ্নিত করে। এটি বাদ দিলে কোন ব্যক্তি/বস্তু বোঝানো হয়েছে তা অস্পষ্ট হতে পারে। সাধারণত Comma বসে না।</p><b>The man who lives next door is a doctor.</b><p class="bn">কোন মানুষ? যিনি পাশের বাড়িতে থাকেন।</p></div>
+ <div class="card"><h3>২. Non-defining / Non-restrictive</h3><p>যে Clause আগে থেকেই চিহ্নিত Noun সম্পর্কে অতিরিক্ত তথ্য দেয়। এটি বাদ দিলেও মূল বক্তব্য থাকে। সাধারণত Comma দিয়ে আলাদা করা হয়।</p><b>My father, who is a teacher, lives in Kolkata.</b><p class="bn">“who is a teacher” অতিরিক্ত তথ্য দিচ্ছে।</p></div>
+</div>
+<h3>Relative Pronoun ও Relative Adverb</h3>
+<div class="tablewrap"><table><tr><th>শব্দ</th><th>ব্যবহার</th><th>উদাহরণ</th></tr><tr><td>who</td><td>ব্যক্তি—Subject</td><td>The girl who won is my sister.</td></tr><tr><td>whom</td><td>ব্যক্তি—Object</td><td>The man whom I met was kind.</td></tr><tr><td>whose</td><td>অধিকার/সম্বন্ধ</td><td>The boy whose father is a doctor is here.</td></tr><tr><td>which</td><td>বস্তু/প্রাণী</td><td>The book which I bought is useful.</td></tr><tr><td>that</td><td>ব্যক্তি/বস্তু—Defining clause-এ</td><td>The book that I bought is new.</td></tr><tr><td>where</td><td>স্থান</td><td>This is the house where I was born.</td></tr><tr><td>when</td><td>সময়</td><td>I remember the day when we met.</td></tr><tr><td>why</td><td>কারণ</td><td>I know the reason why he left.</td></tr></table></div>
+<div class="note"><b>পরীক্ষার নিয়ম:</b> Non-defining Relative Clause-এ সাধারণত “that” ব্যবহার করা হয় না। যেমন: My brother, who lives in Delhi, is a doctor.</div>
+</section>
+
+<section id="adverb">
+<h2>৫. Adverb Clause (ক্রিয়া-বিশেষণ উপবাক্য)</h2>
+<div class="definition"><b>Definition:</b> An Adverb Clause is a subordinate clause that functions as an adverb and modifies a verb, adjective, adverb, or sometimes the whole main clause.</div>
+<p>যে Dependent Clause সময়, স্থান, কারণ, উদ্দেশ্য, শর্ত, ফলাফল, তুলনা, ধরন বা মাত্রা প্রকাশ করে, তাকে Adverb Clause বলে।</p>
+<div class="example"><b>I shall go when he comes.</b><br>কখন যাব? — যখন সে আসবে। “when he comes” সময় বোঝাচ্ছে; তাই Adverb Clause of Time।</div>
+<h3>Adverb Clause-এর প্রধান প্রকার</h3>
+<div class="grid">
+ <div class="card"><h3>১. Time (সময়)</h3><p>কখন কাজটি ঘটে?</p><b>When the teacher entered, the students stood up.</b><p class="small">সংকেত: when, whenever, while, before, after, since, until, as soon as, once.</p></div>
+ <div class="card"><h3>২. Place (স্থান)</h3><p>কোথায় কাজটি ঘটে?</p><b>You may sit wherever you like.</b><p class="small">সংকেত: where, wherever, anywhere, everywhere.</p></div>
+ <div class="card"><h3>৩. Reason / Cause (কারণ)</h3><p>কেন কাজটি ঘটে?</p><b>I stayed home because I was ill.</b><p class="small">সংকেত: because, since, as, now that.</p></div>
+ <div class="card"><h3>৪. Purpose (উদ্দেশ্য)</h3><p>কোন উদ্দেশ্যে কাজটি করা হয়?</p><b>He studies hard so that he may succeed.</b><p class="small">সংকেত: so that, in order that, lest.</p></div>
+ <div class="card"><h3>৫. Result (ফলাফল)</h3><p>কী ফল হলো?</p><b>He was so weak that he could not walk.</b><p class="small">সংকেত: so...that, such...that.</p></div>
+ <div class="card"><h3>৬. Condition (শর্ত)</h3><p>কোন শর্তে কাজটি ঘটবে?</p><b>If you work hard, you will succeed.</b><p class="small">সংকেত: if, unless, provided that, as long as, in case.</p></div>
+ <div class="card"><h3>৭. Concession (বাধা সত্ত্বেও)</h3><p>বিপরীত পরিস্থিতি সত্ত্বেও মূল বক্তব্য সত্য।</p><b>Although he is poor, he is honest.</b><p class="small">সংকেত: although, though, even though, even if, whereas.</p></div>
+ <div class="card"><h3>৮. Comparison / Manner</h3><p>তুলনা বা কাজের ধরন বোঝায়।</p><b>He behaves as if he were a king.</b><p class="small">সংকেত: as, as if, as though, than.</p></div>
+ <div class="card"><h3>৯. Degree (মাত্রা)</h3><p>গুণ বা কাজের মাত্রা/পরিমাণ বোঝায়।</p><b>He is as tall as his brother is.</b><p class="small">সংকেত: as...as, so...that, than ইত্যাদি।</p></div>
+</div>
+<div class="note warn"><b>শ্রেণিবিভাগ-সংক্রান্ত নোট:</b> অনেক Grammar বইতে Degree-কে আলাদা Adverb Clause না ধরে Comparison-এর অন্তর্ভুক্ত করা হয়। কিছু বইতে Manner ও Comparison আলাদা করে দেখানো হয়। পরীক্ষায় নির্দিষ্ট পাঠ্যবইয়ের শ্রেণিবিভাগ অনুসরণ করবে।</div>
+<h3>Condition-এর বিশেষ নিয়ম: Unless</h3>
+<p><b>Unless</b> অর্থ “if...not”।</p><div class="example">Unless you study, you will fail.<br>= If you do not study, you will fail.</div>
+<h3>Purpose ও Result-এর পার্থক্য</h3>
+<div class="tablewrap"><table><tr><th>Purpose</th><th>Result</th></tr><tr><td>কাজের উদ্দেশ্য বোঝায়।</td><td>কাজের ফলে যা ঘটেছে তা বোঝায়।</td></tr><tr><td>He works hard so that he may pass.</td><td>He worked so hard that he became tired.</td></tr><tr><td>Pass করা তার লক্ষ্য।</td><td>Tired হওয়া কাজের ফল।</td></tr></table></div>
+</section>
+
+<section id="other">
+<h2>৬. Coordinate Clause</h2>
+<div class="definition"><b>Definition:</b> Coordinate clauses are independent clauses of equal grammatical rank joined by a coordinating conjunction.</div>
+<p>দুটি বা তার বেশি Independent Clause যখন সমান মর্যাদায় Coordinating Conjunction দিয়ে যুক্ত হয়, তখন সেগুলিকে Coordinate Clause বলা হয়।</p>
+<div class="example"><b>I went to school, and my brother stayed at home.</b><br>“I went to school” এবং “my brother stayed at home”—দুটিই স্বাধীন Clause।</div>
+<h3>FANBOYS: সাতটি Coordinating Conjunction</h3>
+<div class="tablewrap"><table><tr><th>অক্ষর</th><th>Conjunction</th><th>সাধারণ অর্থ/ব্যবহার</th></tr><tr><td>F</td><td>For</td><td>কারণ ব্যাখ্যা</td></tr><tr><td>A</td><td>And</td><td>যোগ</td></tr><tr><td>N</td><td>Nor</td><td>নেতিবাচক যোগ</td></tr><tr><td>B</td><td>But</td><td>বৈপরীত্য</td></tr><tr><td>O</td><td>Or</td><td>বিকল্প</td></tr><tr><td>Y</td><td>Yet</td><td>বৈপরীত্য/তবুও</td></tr><tr><td>S</td><td>So</td><td>ফল/পরিণাম</td></tr></table></div>
+<div class="example">He is poor, but he is honest.<br>Work hard, or you will fail.<br>He was ill, so he stayed at home.</div>
+
+<h2>৭. Finite ও Non-finite Clause</h2>
+<h3>Finite Clause</h3><p>যে Clause-এর প্রধান Verb Finite এবং Tense/Subject-এর সঙ্গে সম্পর্ক প্রকাশ করে, তাকে Finite Clause বলে।</p>
+<div class="example">He works hard.<br>When he came, I was sleeping.<br>I know that she is honest.</div>
+<h3>Non-finite Clause</h3><p>যে Clause-এর প্রধান Verb Infinitive, Gerund বা Participle-এর মতো Non-finite form-এ থাকে, তাকে Non-finite Clause বলে। এর Verb নিজে Tense প্রকাশ করে না।</p>
+<div class="grid">
+ <div class="card"><h3>Infinitive Clause</h3><b>To win the race is my aim.</b><p class="bn">To win the race — Infinitive Clause; বাক্যের Subject হিসেবে ব্যবহৃত।</p></div>
+ <div class="card"><h3>Gerundial Clause</h3><b>He enjoys reading books.</b><p class="bn">Reading books — Gerundial construction; স্কুল Grammar-এ প্রায়ই Gerund Phrase বলা হয়।</p></div>
+ <div class="card"><h3>Participial Clause</h3><b>Walking along the road, I saw a snake.</b><p class="bn">Walking along the road — Participial Clause; কর্তার সঙ্গে সম্পর্কিত কাজ/অবস্থা বোঝায়।</p></div>
+</div>
+<div class="note">একটি Clause একই সঙ্গে একাধিক ভিত্তিতে শ্রেণিবদ্ধ হতে পারে। যেমন “that he is honest” একই সঙ্গে Dependent, Noun এবং Finite Clause। Noun/Adjective/Adverb হলো Function অনুযায়ী ভাগ; Finite/Non-finite হলো Verb-এর গঠন অনুযায়ী ভাগ।</div>
+</section>
+
+<section id="compare">
+<h2>৮. Noun, Adjective ও Adverb Clause-এর তুলনামূলক আলোচনা</h2>
+<div class="tablewrap"><table><tr><th>বৈশিষ্ট্য</th><th>Noun Clause</th><th>Adjective Clause</th><th>Adverb Clause</th></tr><tr><td>কাজ</td><td>Noun-এর কাজ করে</td><td>Noun/Pronoun-কে বর্ণনা করে</td><td>Adverb-এর কাজ করে</td></tr><tr><td>সাধারণ প্রশ্ন</td><td>What? Who?</td><td>Which one? What kind?</td><td>When? Where? Why? How? Under what condition?</td></tr><tr><td>অবস্থান</td><td>Subject, Object, Complement ইত্যাদি</td><td>সাধারণত যে Noun-কে বর্ণনা করে তার পরে</td><td>শুরুতে বা শেষে</td></tr><tr><td>সাধারণ সূচনাকারী</td><td>that, what, whether, if, who, how</td><td>who, whom, whose, which, that, where, when, why</td><td>when, because, if, although, where, so that</td></tr><tr><td>পরিচয়ের সূত্র</td><td>Noun-এর স্থান দখল করে</td><td>Noun-কে modify করে</td><td>সময়/স্থান/কারণ/শর্ত/ফল ইত্যাদি জানায়</td></tr></table></div>
+<h3>একই শব্দ “WHEN”—তিন রকম ব্যবহার</h3>
+<div class="grid">
+ <div class="card"><h3 style="color:#43e6a1">Noun Clause</h3><b>I know when he will come.</b><p>আমি কী জানি? — কখন সে আসবে। Clause-টি “know”-এর Object।</p></div>
+ <div class="card"><h3 style="color:#70baff">Adjective Clause</h3><b>I remember the day when he came.</b><p>কোন দিন? — যেদিন সে এসেছিল। Clause-টি “day”-কে বর্ণনা করছে।</p></div>
+ <div class="card"><h3 style="color:#d6a7ff">Adverb Clause</h3><b>I will call you when he comes.</b><p>কখন ফোন করব? — যখন সে আসবে। Clause-টি সময় বোঝায়।</p></div>
+</div>
+<h3>একই শব্দ “WHERE”—তিন রকম ব্যবহার</h3>
+<div class="grid">
+ <div class="card"><h3 style="color:#43e6a1">Noun</h3><b>I know where he lives.</b><p>কী জানি? — সে কোথায় থাকে।</p></div>
+ <div class="card"><h3 style="color:#70baff">Adjective</h3><b>This is the house where he lives.</b><p>কোন বাড়ি? — যেখানে সে থাকে।</p></div>
+ <div class="card"><h3 style="color:#d6a7ff">Adverb</h3><b>Wherever you go, I will follow.</b><p>কোথায়ই যাও না কেন—স্থান বোঝায়।</p></div>
+</div>
+<div class="note warn"><b>সবচেয়ে জরুরি কৌশল:</b> শুধু conjunction বা WH-word দেখে উত্তর দেবে না। Clause-টি বাক্যে Noun-এর স্থান নিয়েছে, Noun-কে বর্ণনা করছে, নাকি সময়/কারণ/শর্ত ইত্যাদি বোঝাচ্ছে—সেটি যাচাই করবে।</div>
+<h3>Clause চেনার পাঁচ ধাপ</h3>
+<ol><li>Subject ও Verb খুঁজে Clause-এর সীমানা নির্ধারণ করো।</li><li>Clause-টি স্বাধীনভাবে সম্পূর্ণ অর্থ প্রকাশ করছে কি না দেখো।</li><li>Dependent হলে বাক্যে তার Function নির্ধারণ করো।</li><li>Noun-এর কাজ হলে Noun; Noun-কে বর্ণনা করলে Adjective; সময়/স্থান/কারণ/শর্ত ইত্যাদি হলে Adverb Clause।</li><li>Conjunction নয়, সম্পূর্ণ বাক্যের অর্থ ও গঠন বিশ্লেষণ করো।</li></ol>
+</section>
+
+<section id="quiz">
+<h2>৯. CTET / TET Practice Test — ৩০টি MCQ</h2>
+<p class="lead">প্রতিটি প্রশ্নে একটি সঠিক উত্তর নির্বাচন করো। উত্তর নির্বাচন করলে সঙ্গে সঙ্গে সঠিক/ভুল Feedback ও ব্যাখ্যা দেখা যাবে। সব প্রশ্নের উত্তর দেওয়ার পর Final Score ও Answer Review দেখো।</p>
+<div class="quizhead"><b id="progressText">প্রশ্ন ১ / ৩০</b><span class="small" id="answeredText">উত্তর: ০ / ৩০</span></div>
+<div class="progress"><div class="bar" id="progressBar"></div></div>
+<div id="questionArea"></div>
+<div class="controls"><button class="secondary" id="prevBtn" onclick="move(-1)" disabled>← Previous</button><button id="nextBtn" onclick="move(1)">Next →</button></div>
+<div class="controls"><button class="secondary" onclick="resetQuiz()">পরীক্ষা আবার শুরু</button><button id="submitBtn" onclick="submitQuiz()" class="secondary">Submit Test</button></div>
+<div class="result" id="resultBox"><div>YOUR FINAL SCORE</div><div class="score" id="scoreText">0/30</div><h3 id="percentText">0%</h3><p id="resultMessage"></p><button onclick="toggleReview()">Answer Review দেখো</button><div class="review" id="reviewBox"></div></div>
+</section>
+<footer>জ্ঞানের বিকাশ | Clause Master Class<br>Education without application is just for entertainment</footer>
+</div>
+<script>
+const questions = [
+{q:"A clause is a group of words that normally contains—",o:["A subject and a finite verb","Only a noun and an adjective","Only a preposition","A subject without any verb"],a:0,e:"Clause-এর মৌলিক গঠনে Subject ও Finite Verb থাকে। তবে Non-finite clause-এর ক্ষেত্রে non-finite verb-ও থাকতে পারে—তাই সংজ্ঞাটি সাধারণ Finite Clause-এর ভিত্তিতে বোঝা জরুরি।"},
+{q:"Which of the following is a phrase, not a clause?",o:["When he arrived","Because I was ill","In the morning","Who lives next door"],a:2,e:"“In the morning”-এ Subject ও Finite Verb নেই। তাই এটি Phrase, Clause নয়।"},
+{q:"In 'I know that he is honest', the clause 'that he is honest' is—",o:["Adjective Clause","Noun Clause","Adverb Clause of Reason","Coordinate Clause"],a:1,e:"“That he is honest” হলো know ক্রিয়ার Object; Noun-এর কাজ করছে। তাই Noun Clause।"},
+{q:"In 'What he said is true', the clause 'What he said' functions as—",o:["Object","Adverbial","Subject","Adjective"],a:2,e:"“What he said” বাক্যের Subject। এটি Noun Clause।"},
+{q:"Identify the clause in: 'I am interested in what you are doing.'",o:["Adjective Clause","Adverb Clause","Noun Clause","Independent Clause"],a:2,e:"“What you are doing” Preposition “in”-এর Object; তাই Noun Clause।"},
+{q:"In 'The fact that he is honest is known to all', the clause is used in—",o:["Apposition","Adverbial of time","Object of verb","Condition"],a:0,e:"“That he is honest” Noun “fact”-এর বিষয়বস্তু ব্যাখ্যা করছে। এটি Apposition-এ ব্যবহৃত Noun Clause।"},
+{q:"In 'The boy who won the prize is my friend', 'who won the prize' is—",o:["Noun Clause","Adjective Clause","Adverb Clause","Coordinate Clause"],a:1,e:"Clause-টি “the boy”-কে বর্ণনা/চিহ্নিত করছে। তাই Adjective বা Relative Clause।"},
+{q:"Which sentence contains a Non-defining Relative Clause?",o:["The boy who came first is my brother.","The book that I bought is new.","My mother, who is a teacher, is kind.","The man whom I met is a doctor."],a:2,e:"“who is a teacher” Comma-র মধ্যে অতিরিক্ত তথ্য দিচ্ছে। এটি Non-defining Relative Clause।"},
+{q:"Which relative pronoun is generally unsuitable in a Non-defining Relative Clause?",o:["Who","Which","Whose","That"],a:3,e:"Standard English-এ Non-defining Relative Clause-এ সাধারণত “that” ব্যবহৃত হয় না; who/which/whose ব্যবহৃত হয়।"},
+{q:"In 'I shall go when he comes', the clause 'when he comes' is—",o:["Noun Clause","Adjective Clause","Adverb Clause of Time","Adverb Clause of Place"],a:2,e:"“When he comes” কখন যাব—এই প্রশ্নের উত্তর দেয়। তাই Adverb Clause of Time।"},
+{q:"In 'I know when he will come', the clause 'when he will come' is—",o:["Noun Clause","Adjective Clause","Adverb Clause of Time","Coordinate Clause"],a:0,e:"এখানে Clause-টি “know”-এর Object; তাই Noun Clause। একই “when” ভিন্ন বাক্যে ভিন্ন কাজ করতে পারে।"},
+{q:"In 'I remember the day when we first met', the clause is—",o:["Noun Clause","Adjective Clause","Adverb Clause of Reason","Main Clause"],a:1,e:"“When we first met” “the day”-কে নির্দিষ্ট করছে/বর্ণনা করছে। তাই Adjective Clause।"},
+{q:"'Because he was ill, he stayed at home.' The subordinate clause expresses—",o:["Purpose","Result","Reason","Condition"],a:2,e:"“Because he was ill” বাড়িতে থাকার কারণ প্রকাশ করছে। এটি Adverb Clause of Reason।"},
+{q:"Which conjunction commonly introduces an Adverb Clause of Purpose?",o:["Although","So that","Because","Unless"],a:1,e:"“So that” উদ্দেশ্য প্রকাশ করে। যেমন: He studies hard so that he may succeed."},
+{q:"In 'He was so tired that he fell asleep', the clause 'that he fell asleep' expresses—",o:["Purpose","Result","Condition","Concession"],a:1,e:"So...that গঠনে “that he fell asleep” ক্লান্তির ফলাফল প্রকাশ করছে। তাই Result।"},
+{q:"'If you work hard, you will succeed.' The clause beginning with 'if' is—",o:["Adverb Clause of Condition","Adverb Clause of Reason","Noun Clause","Adjective Clause"],a:0,e:"“If you work hard” সফল হওয়ার শর্ত প্রকাশ করছে।"},
+{q:"The word 'unless' is closest in meaning to—",o:["If","If not","Because","Although"],a:1,e:"Unless-এর অর্থ if...not। যেমন Unless you study = If you do not study।"},
+{q:"'Although he is poor, he is honest.' The subordinate clause is one of—",o:["Purpose","Concession","Result","Place"],a:1,e:"গরিব হওয়া সত্ত্বেও সৎ—বিপরীত পরিস্থিতি সত্ত্বেও মূল বক্তব্য সত্য। এটি Concession।"},
+{q:"'He behaves as if he were a king.' The clause expresses—",o:["Manner / Comparison","Reason","Time","Purpose"],a:0,e:"“As if he were a king” আচরণের ধরন বা তুলনামূলক কল্পিত অবস্থা প্রকাশ করছে।"},
+{q:"Which pair is correctly matched?",o:["because — Purpose","so that — Purpose","although — Result","unless — Concession"],a:1,e:"So that সাধারণত Purpose বোঝায়। Because=Reason, Although=Concession, Unless=Condition।"},
+{q:"Which sentence contains an Adverb Clause of Place?",o:["I know where he lives.","This is the place where he lives.","You may sit wherever you like.","I remember the place where we met."],a:2,e:"“Wherever you like” বসার স্থান/যে-কোনো স্থান নির্দেশ করে এবং “sit” ক্রিয়াকে modify করে। অন্য বাক্যগুলিতে where-clause Noun-এর Object বা Noun-কে বর্ণনা করছে।"},
+{q:"In 'I went to school, and my brother stayed home', the clauses joined by 'and' are—",o:["Subordinate clauses","Coordinate clauses","Noun clauses","Non-finite clauses"],a:1,e:"দুটি স্বাধীন Clause সমান মর্যাদায় Coordinating Conjunction “and” দিয়ে যুক্ত হয়েছে।"},
+{q:"Which of the following is a coordinating conjunction?",o:["Although","Because","Unless","Yet"],a:3,e:"FANBOYS-এর Y হলো Yet। এটি Coordinating Conjunction।"},
+{q:"FANBOYS represents—",o:["Seven subordinating conjunctions","Seven coordinating conjunctions","Seven relative pronouns","Seven modal verbs"],a:1,e:"For, And, Nor, But, Or, Yet, So—এই সাতটি Coordinating Conjunction মনে রাখার mnemonic হলো FANBOYS।"},
+{q:"Which is an Independent Clause?",o:["When the rain stopped","Because she was tired","She opened the window","Although he tried"],a:2,e:"“She opened the window” একাই সম্পূর্ণ অর্থ প্রকাশ করে। তাই Independent Clause।"},
+{q:"Which is a Dependent Clause?",o:["The children laughed","When the bell rang","Birds fly","He is a teacher"],a:1,e:"“When the bell rang” একা সম্পূর্ণ বক্তব্য নয়; পরবর্তী Main Clause-এর উপর নির্ভর করে।"},
+{q:"Which sentence contains a Finite Clause?",o:["To win the match is difficult.","Walking along the road, I saw a snake.","When he came, I was sleeping.","Having finished the work, she left."],a:2,e:"“When he came” এবং “I was sleeping”—দুটিতেই finite verb আছে। অন্য বিকল্পগুলির শুরুতে non-finite construction রয়েছে।"},
+{q:"'To win the race is my aim.' The opening construction is—",o:["Finite Clause","Infinitive Clause","Adjective Clause","Adverb Clause of Time"],a:1,e:"“To win the race” infinitive (to + base verb) দিয়ে গঠিত non-finite construction; অনেক বিশ্লেষণে Infinitive Clause বলা হয়।"},
+{q:"'Walking along the road, I saw a snake.' The opening construction is—",o:["Participial Clause","Noun Clause","Coordinate Clause","Adverb Clause of Reason"],a:0,e:"“Walking along the road” present participle দিয়ে গঠিত Participial Clause; এটি মূল বাক্যের কর্তার কাজের প্রেক্ষাপট জানায়।"},
+{q:"What is the most reliable way to distinguish Noun, Adjective and Adverb Clauses?",o:["Look only at the first word","Count the number of words","Identify the function of the clause in the sentence","Assume every 'when' clause is an adverb clause"],a:2,e:"একই WH-word ভিন্ন বাক্যে ভিন্ন কাজ করতে পারে। তাই Clause বাক্যে Noun-এর কাজ করছে, Noun-কে modify করছে, নাকি Adverbial তথ্য দিচ্ছে—তা নির্ধারণ করাই সঠিক পদ্ধতি।"}
+];
+let current=0, answers={}, submitted=false;
+const letters=["A","B","C","D"];
+function renderQuestion(){
+ const q=questions[current], chosen=answers[current];
+ document.getElementById("progressText").textContent=`প্রশ্ন ${current+1} / ${questions.length}`;
+ document.getElementById("answeredText").textContent=`উত্তর: ${Object.keys(answers).length} / ${questions.length}`;
+ document.getElementById("progressBar").style.width=`${Object.keys(answers).length/questions.length*100}%`;
+ document.getElementById("prevBtn").disabled=current===0;
+ document.getElementById("nextBtn").disabled=current===questions.length-1;
+ let options=q.o.map((op,i)=>{
+  let cls="opt"; if(chosen!==undefined&&i===q.a)cls+=" correct"; else if(chosen===i&&i!==q.a)cls+=" wrong";
+  return `<button class="${cls}" ${chosen!==undefined||submitted?"disabled":""} onclick="selectAnswer(${i})"><span class="letter">${letters[i]}.</span><span>${op}</span></button>`;
+ }).join("");
+ let fb=chosen===undefined?"":`<div class="feedback ${chosen===q.a?"good":"bad"}"><b>${chosen===q.a?"✓ সঠিক উত্তর!":"✕ ভুল উত্তর।"}</b> সঠিক উত্তর: <b>${letters[q.a]}. ${q.o[q.a]}</b><br>${q.e}</div>`;
+ document.getElementById("questionArea").innerHTML=`<div class="qcard"><div class="qnum">QUESTION ${String(current+1).padStart(2,"0")}</div><h3 style="color:#fff;margin:8px 0">${q.q}</h3><div class="options">${options}</div>${fb}</div>`;
+}
+function selectAnswer(i){if(answers[current]!==undefined||submitted)return;answers[current]=i;renderQuestion();}
+function move(d){current=Math.max(0,Math.min(questions.length-1,current+d));renderQuestion();}
+function submitQuiz(){
+ if(submitted)return;
+ if(Object.keys(answers).length!==questions.length){alert(`সব প্রশ্নের উত্তর দাও। এখনো ${questions.length-Object.keys(answers).length}টি বাকি।`);return;}
+ submitted=true;
+ const score=questions.filter((q,i)=>answers[i]===q.a).length, pct=Math.round(score/questions.length*100);
+ document.getElementById("scoreText").textContent=`${score} / ${questions.length}`;
+ document.getElementById("percentText").textContent=`${pct}%`;
+ document.getElementById("resultMessage").textContent=pct>=80?"চমৎকার! Clause সম্পর্কে তোমার ধারণা খুব ভালো।":pct>=60?"ভালো হয়েছে। ভুল হওয়া বিষয়গুলি আবার পড়ে নাও।":"থিওরি আরেকবার পড়ে Answer Review দেখে অনুশীলন করো।";
+ document.getElementById("resultBox").style.display="block";
+ document.getElementById("submitBtn").disabled=true;
+ document.getElementById("resultBox").scrollIntoView({behavior:"smooth"});
+ renderQuestion();
+}
+function toggleReview(){
+ const box=document.getElementById("reviewBox");
+ if(box.style.display==="block"){box.style.display="none";return;}
+ box.style.display="block";
+ box.innerHTML=questions.map((q,i)=>`<div class="qcard"><b>Q${i+1}. ${q.q}</b><p>তোমার উত্তর: <b style="color:${answers[i]===q.a?"var(--green)":"var(--red)"}">${letters[answers[i]]}. ${q.o[answers[i]]}</b></p><p>সঠিক উত্তর: <b style="color:var(--green)">${letters[q.a]}. ${q.o[q.a]}</b></p><p class="small">${q.e}</p></div>`).join("");
+}
+function resetQuiz(){current=0;answers={};submitted=false;document.getElementById("resultBox").style.display="none";document.getElementById("submitBtn").disabled=false;document.getElementById("reviewBox").style.display="none";renderQuestion();document.getElementById("quiz").scrollIntoView({behavior:"smooth"});}
+renderQuestion();
+</script>
+</body>
+</html>
